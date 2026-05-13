@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZSO_CUSTOM_ODATA_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="SO_HEADER" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SoNo"/>
+                </Key>
+                <Property Name="SoNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="SalesOrder"/>
+                <Property Name="SoDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Order Date"/>
+                <Property Name="CustomerName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Customer"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Status"/>
+                <Property Name="TotalAmount" Type="Edm.Decimal" Precision="16" Scale="3" sap:unicode="false" sap:unit="Currency" sap:label="Total"/>
+                <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:semantics="currency-code"/>
+                <Property Name="CreatedOn" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Created on"/>
+            </EntityType>
+            <EntityType Name="SO_ITEMS" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SoNo"/>
+                    <PropertyRef Name="ItemNo"/>
+                </Key>
+                <Property Name="SoNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="SalesOrder"/>
+                <Property Name="ItemNo" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Item no"/>
+                <Property Name="ProductName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Product Name"/>
+                <Property Name="Quantity" Type="Edm.Decimal" Precision="2" Scale="0" sap:unicode="false" sap:label="Quantity"/>
+                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="16" Scale="3" sap:unicode="false" sap:label="Units Price"/>
+                <Property Name="NetAmount" Type="Edm.Decimal" Precision="16" Scale="3" sap:unicode="false" sap:label="Net Amount"/>
+            </EntityType>
+            <EntityContainer Name="ZSO_CUSTOM_ODATA_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="SO_HEADERSet" EntityType="ZSO_CUSTOM_ODATA_SRV.SO_HEADER" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SO_ITEMSSet" EntityType="ZSO_CUSTOM_ODATA_SRV.SO_ITEMS" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZSO_CUSTOM_ODATA_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZSO_CUSTOM_ODATA_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

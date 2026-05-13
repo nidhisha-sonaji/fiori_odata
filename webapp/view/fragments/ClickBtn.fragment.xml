@@ -1,0 +1,7 @@
+<core:FragmentDefinition
+   xmlns="sap.m"
+   xmlns:core="sap.ui.core">
+   
+   <Text text="Hello World"/>
+   <Button text="Ok" press="onDoSomething"/>
+</core:FragmentDefinition>

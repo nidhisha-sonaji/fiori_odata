@@ -1,0 +1,66 @@
+<mvc:View controllerName="nidh.fiori.fioriodata.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+	<Button text="Click me!" press="onClickBtn"/>
+
+	<Input
+        
+        placeholder="Select Sales Order"
+        showValueHelp="true"
+        valueHelpRequest="onValueHelp"/>
+
+	<core:Fragment fragmentName="nidh.fiori.fioriodata.view.fragments.ClickBtn" type="XML"/>
+	
+    <Table 
+		items="{orders>/results}">
+		<columns>
+			<Column
+				width="12em">
+				<Text text="Sales Order" />
+			</Column>
+            <Column
+				width="12em">
+				<Text text="SO Date" />
+			</Column>
+            <Column
+				width="12em">
+				<Text text="Customer Name" />
+			</Column>
+            <Column
+				width="12em">
+				<Text text="Status" />
+			</Column>
+			<Column
+				width="12em">
+				<Text text="Total Amount" />
+			</Column>
+			<Column
+				width="12em">
+				<Text text="Currency" />
+			</Column>
+			<Column
+				width="12em">
+				<Text text=" SO Created On" />
+			</Column>
+			
+		</columns>
+		<items>
+			<ColumnListItem vAlign="Middle">
+				<cells>
+                    <Text text= "{orders>SoNo}"/>
+                    <Text text= "{orders>SoDate}"/>
+                    <Text text= "{orders>CustomerName}"/>
+                    <Text text= "{orders>Status}"/>
+					<Text text= "{orders>TotalAmount}"/>
+					<Text text= "{orders>Currency}"/>
+					<Text text= "{orders>CreatedOn}"/>
+					
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+    </Page>
+</mvc:View>
